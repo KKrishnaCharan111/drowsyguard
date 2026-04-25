@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "DM Sans", sans-serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.375rem;
+
+    --background: 0.13 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.94 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.52 0.2 262;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.22 0 0;
+    --secondary-foreground: 0.9 0 0;
+    --muted: 0.24 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.5 0.25 265;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.18 0 0;
+    --ring: 0.52 0.2 262;
+
+    --chart-1: 0.72 0.18 142;
+    --chart-2: 0.82 0.2 86;
+    --chart-3: 0.55 0.22 25;
+    --chart-4: 0.52 0.2 262;
+    --chart-5: 0.68 0.15 200;
+
+    --sidebar: 0.14 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.52 0.2 262;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.24 0 0;
+    --sidebar-accent-foreground: 0.9 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.52 0.2 262;
+  }
+
+  .dark {
+    --background: 0.13 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.94 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.52 0.2 262;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.22 0 0;
+    --secondary-foreground: 0.9 0 0;
+    --muted: 0.24 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.5 0.25 265;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.18 0 0;
+    --ring: 0.52 0.2 262;
+
+    --chart-1: 0.72 0.18 142;
+    --chart-2: 0.82 0.2 86;
+    --chart-3: 0.55 0.22 25;
+    --chart-4: 0.52 0.2 262;
+    --chart-5: 0.68 0.15 200;
+
+    --sidebar: 0.14 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.52 0.2 262;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.24 0 0;
+    --sidebar-accent-foreground: 0.9 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.52 0.2 262;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@layer utilities {
+  /* Semantic status colors */
+  .status-safe {
+    @apply text-[oklch(0.72_0.18_142)];
+  }
+
+  .status-warning {
+    @apply text-[oklch(0.82_0.20_86)];
+  }
+
+  .status-alarm {
+    @apply text-[oklch(0.55_0.22_25)];
+  }
+
+  .bg-status-safe {
+    @apply bg-[oklch(0.72_0.18_142/0.15)];
+  }
+
+  .bg-status-warning {
+    @apply bg-[oklch(0.82_0.20_86/0.15)];
+  }
+
+  .bg-status-alarm {
+    @apply bg-[oklch(0.55_0.22_25/0.15)];
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-fast {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Status indicators */
+  .indicator-safe {
+    @apply w-3 h-3 rounded-full bg-[oklch(0.72_0.18_142)] animate-pulse;
+  }
+
+  .indicator-warning {
+    @apply w-3 h-3 rounded-full bg-[oklch(0.82_0.20_86)];
+  }
+
+  .indicator-alarm {
+    @apply w-3 h-3 rounded-full bg-[oklch(0.55_0.22_25)] animate-pulse;
+  }
+
+  /* Car shake animation for alarm state */
+  .car-shake {
+    animation: car-shake 0.3s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .car-shake {
+      animation: none;
+    }
+  }
+}
+
+/* Keyframe animations */
+@keyframes alarm-flash {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+@keyframes flow-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes scan-alarm {
+  from {
+    stroke-opacity: 0.5;
+  }
+  to {
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes car-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-2px);
+  }
+  40% {
+    transform: translateX(2px);
+  }
+  60% {
+    transform: translateX(-1px);
+  }
+  80% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes dash-move {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes alarm-flash {
+    from,
+    to {
+      opacity: 0.6;
+    }
+  }
+  @keyframes flow-pulse {
+    from,
+    to {
+      opacity: 0.6;
+      transform: none;
+    }
+  }
+  @keyframes scan-alarm {
+    from,
+    to {
+      stroke-opacity: 0.75;
+    }
+  }
+  @keyframes car-shake {
+    from,
+    to {
+      transform: none;
+    }
+  }
+  @keyframes dash-move {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

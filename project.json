@@ -1,0 +1,22 @@
+{
+  "overview": "An interactive driver drowsiness detection simulator featuring an animated driver in a car with glasses, real-time eye state controls, a buzzer alarm system, and a simplified data flow visualization showing how the safety system works.",
+  "features": [
+    "Animated driver in car with glasses and eye open/closed states",
+    "Real-time system logic: closed eyes reduce speed and trigger buzzer alarm",
+    "Simplified data flow diagram: Eyes → Logic → Buzzer/Brake",
+    "Interactive controls: eye state toggle, speed slider, alarm dismiss",
+    "Color-coded status indicators for safe, warning, and alarm states",
+    "Audio buzzer sound effect when alarm is triggered",
+    "Educational and interactive experience"
+  ],
+  "category": "simulation",
+  "tags": [
+    "simulation",
+    "safety",
+    "driver",
+    "education",
+    "animation",
+    "interactive"
+  ],
+  "last_updated": "2026-04-25T06:49:03.517Z"
+}
